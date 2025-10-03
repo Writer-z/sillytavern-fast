@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base href="/" />
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, viewport-fit=cover, initial-scale=1, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="darkreader-lock" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>云酒馆</title>
+    <style>
+      :root {
+        --primary-bg: rgba(255, 255, 255, 0.95);
+        --primary-color: #333;
+        --accent-color: #f39;
+        --accent-hover: #d0276c;
+        --input-border: #ccc;
+        --box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+        --border-radius: 20px;
+      }
+      
+      /* Global Styles */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        background: url("http://www.98qy.com/sjbz/api.php")
+          no-repeat center center fixed;
+        background-size: cover;
+        position: relative;
+        overflow: hidden;
+        font-family: "Noto Sans", "Arial", sans-serif;
+      }
+      
+      /* Falling Animation */
+      @keyframes fall {
+        0% {
+          transform: translateY(-50px) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      .falling {
+        position: absolute;
+        top: -50px;
+        width: 30px;
+        height: 30px;
+        pointer-events: none;
+        background-size: contain;
+        background-repeat: no-repeat;
+        animation: fall 10s linear infinite;
+      }
+      
+      /* Login Box Styles */
+      .login-box {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 400px;
+        padding: 40px;
+        background: var(--primary-bg);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        text-align: center;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+        color: var(--primary-color);
+      }
+      .login-box h2 {
+        margin-bottom: 20px;
+        font-size: 2em;
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+      }
+      .login-box input {
+        width: 80%;
+        padding: 12px;
+        margin: 12px 0;
+        border: 2px solid var(--input-border);
+        border-radius: 8px;
+        font-size: 1.1em;
+      }
+      .login-box .menu_button {
+        width: 70%;
+        padding: 12px;
+        margin: 12px auto;
+        background: var(--accent-color);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1.2em;
+      }
+      .login-box .menu_button:hover {
+        background: var(--accent-hover);
+      }
+      
+      /* Inline container for password input and forgot password link */
+      .password-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .password-container input {
+        width: 70%;
+        margin: 12px 0;
+      }
+      .password-container a {
+        margin-left: 10px;
+        white-space: nowrap;
+        text-decoration: none;
+        color: var(--accent-color);
+        font-size: 0.9em;
+      }
+      .password-container a:hover {
+        color: var(--accent-hover);
+      }
+    </style>
+    <link rel="preload" as="style" href="style.css" />
+    <link rel="apple-touch-icon" sizes="57x57" href="img/apple-icon-57x57.png" />
+    <link rel="apple-touch-icon" sizes="72x72" href="img/apple-icon-72x72.png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="114x114"
+      href="img/apple-icon-114x114.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="144x144"
+      href="img/apple-icon-144x144.png"
+    />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <link rel="stylesheet" type="text/css" href="css/st-tailwind.css" />
+    <link rel="stylesheet" type="text/css" href="css/login.css" />
+    <link rel="manifest" crossorigin="use-credentials" href="manifest.json" />
+    <link href="webfonts/NotoSans/stylesheet.css" rel="stylesheet" />
+    <link href="webfonts/NotoSansMono/stylesheet.css" rel="stylesheet" />
+    <link href="css/fontawesome.min.css" rel="stylesheet" />
+    <link href="css/solid.min.css" rel="stylesheet" />
+    <link href="css/user.css" rel="stylesheet" />
+  </head>
+  <body class="login">
+    <!-- Falling sakura and flower elements -->
+    <script>
+      window.addEventListener("load", function () {
+        const totalElements = 20;
+        const body = document.body;
+        const images = ["img/sakura.png", "img/flower.png"];
+        for (let i = 0; i < totalElements; i++) {
+          const elem = document.createElement("div");
+          elem.classList.add("falling");
+          elem.style.backgroundImage =
+            "url(" + images[Math.floor(Math.random() * images.length)] + ")";
+          elem.style.left = Math.random() * 100 + "vw";
+          elem.style.animationDuration = 8 + Math.random() * 4 + "s";
+          elem.style.animationDelay = Math.random() * -20 + "s";
+          body.appendChild(elem);
+        }
+      });
+    </script>
+    <!-- Centered and Enlarged Login Box -->
+    <div class="login-box">
+      <h2 id="logoBlock">
+        <img
+          src="img/logo.png"
+          alt="云酒馆"
+          class="logo"
+          style="width:60px; vertical-align:middle;"
+        />
+        <span>欢迎来到云酒馆</span>
+      </h2>
+      <h3 id="normalLoginPrompt">请选择您的账号</h3>
+      <h3 id="discreetLoginPrompt" style="display:none;">Enter Login Details</h3>
+      <div id="userListBlock">
+        <div id="userList">
+          <!-- List of users -->
+        </div>
+        <div id="handleEntryBlock" style="display:none;">
+          <input
+            id="userHandle"
+            type="text"
+            placeholder="User handle"
+            autocomplete="username"
+          />
+        </div>
+        <div id="passwordEntryBlock" style="display:none;">
+          <div class="password-container">
+            <input
+              id="userPassword"
+              type="password"
+              placeholder="Password"
+              autocomplete="current-password"
+            />
+            <a id="recoverPassword" href="#" onclick="return false;">那个..密码是啥？</a>
+          </div>
+          <div>
+            <button id="loginButton" class="menu_button">让我们开始吧</button>
+          </div>
+        </div>
+        <div id="passwordRecoveryBlock" style="display:none;">
+          <div id="recoverMessage">
+            偷偷告诉你，我已经把验证码发到控制台啦！
+          </div>
+          <input id="recoveryCode" type="text" placeholder="Recovery code" />
+          <input
+            id="newPassword"
+            type="password"
+            placeholder="New password"
+            autocomplete="new-password"
+          />
+          <div>
+            <button id="sendRecovery" class="menu_button">我填好啦</button>
+            <button id="cancelRecovery" class="menu_button" onclick="cancelRecoveryHandler()">老子不改了</button>
+          </div>
+        </div>
+      </div>
+      <div class="neutral_warning" id="errorMessage"></div>
+    </div>
+    <script>
+      // Handler for Cancel button in password recovery block
+      function cancelRecoveryHandler() {
+        document.getElementById("passwordRecoveryBlock").style.display = "none";
+      }
+    </script>
+    <script src="lib/jquery-3.5.1.min.js"></script>
+    <script src="scripts/login.js"></script>
+  </body>
+</html>

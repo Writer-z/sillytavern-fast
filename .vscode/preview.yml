@@ -1,0 +1,11 @@
+# .vscode/preview.yml
+autoOpen: false # 打开工作空间时是否自动开启所有应用的预览
+apps:
+  # 应用信息
+  - port: 8000 # 应用的端口
+    run: npm start start.sh # 应用的启动命令
+    root: ./SillyTavern # 应用的启动目录
+    name: SillyTavern # 应用名称
+    description: 一站式AI朋友圈 # 应用描述
+    autoOpen: true # 打开工作空间时是否自动开启预览（优先级高于根级 autoOpen）
+    
