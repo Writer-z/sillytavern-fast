@@ -6,16 +6,16 @@ public/backgrounds/
 public/groups/
 public/group chats/
 public/worlds/
-public/user/
+#public/user/
 public/css/bg_load.css
-public/themes/
-public/OpenAI Settings/
+#public/themes/
+#public/OpenAI Settings/
 public/KoboldAI Settings/
 public/NovelAI Settings/
 public/TextGen Settings/
 public/instruct/
 public/context/
-public/scripts/extensions/third-party/
+#public/scripts/extensions/third-party/
 public/stats.json
 /uploads/
 *.jsonl
@@ -25,7 +25,7 @@ public/stats.json
 /docker/config
 /docker/user
 /docker/extensions
-/docker/data
+/docker
 .DS_Store
 public/settings.json
 /thumbnails
@@ -33,23 +33,23 @@ whitelist.txt
 .vscode/**
 !.vscode/extensions.json
 .idea/
-secrets.json
+# secrets.json
 /dist
 /backups/
 public/movingUI/
 public/QuickReplies/
-content.log
+# content.log
 cloudflared.exe
 public/assets/
-access.log
+# access.log
 /vectors/
 /cache/
 public/css/user.css
 public/error/
 /plugins/
-/data
-/default/scaffold
-public/scripts/extensions/third-party
+
+#/default/scaffold
+#public/scripts/extensions/third-party
 /certs
 .aider*
 .env
