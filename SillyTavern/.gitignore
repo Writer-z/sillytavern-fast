@@ -45,6 +45,7 @@ public/assets/
 /vectors/
 /cache/
 /data/_cache/characters/
+/data/default-user/characters/
 public/css/user.css
 public/error/
 /plugins/
